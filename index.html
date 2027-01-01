@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe — Hair & Social Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#17171f;--muted:#a2a0ae;--accent:#b68cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,Arial}
+header{display:flex;align-items:center;padding:18px 20px;border-bottom:1px solid #24232c;position:sticky;top:0;background:#09090df2}
+.logo{font-size:30px;font-weight:900;letter-spacing:-2px}.spark{color:var(--accent)}
+main{max-width:720px;margin:auto;padding:18px 16px 100px}.sub{color:var(--muted)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#111117;border-top:1px solid #292832;display:flex;justify-content:space-around;padding:12px 4px}
+.tabs button{background:none;border:0;color:#aaa;font-size:12px}.tabs button.active{color:var(--accent)}
+.card{background:var(--panel);border-radius:20px;padding:18px;margin:14px 0}
+h1{font-size:27px;margin:5px 0}h2{font-size:19px}
+button,.upload{cursor:pointer}.primary{background:var(--accent);border:0;border-radius:13px;padding:13px 18px;color:#17111f;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.style{border:1px solid #393644;background:#20202a;color:#fff;border-radius:12px;padding:11px 8px}.style.selected{border-color:var(--accent);background:#352747}
+.preview{width:100%;height:260px;object-fit:cover;border-radius:16px;background:#24232d;display:grid;place-items:center;color:#aaa}
+input[type=file]{display:none}.notice{font-size:12px;color:var(--muted);line-height:1.5}
+.post{height:280px;border-radius:16px;background:linear-gradient(140deg,#4c345e,#20202a 55%,#9b6c83);display:flex;align-items:end;padding:18px;font-size:22px;font-weight:800}
+@media(min-width:600px){main{padding-top:28px}.preview{height:340px}}
+</style></head>
+<body>
+<header><div class="logo">vibe<span class="spark"> ✦</span></div><span style="margin-left:auto;color:#bbb">Messages　♡</span></header>
+<main id="app">
+<section id="home">
+<h1>Your next look starts here.</h1><p class="sub">Hair inspiration, creators and a little Vibe.</p>
+<div class="card"><small style="color:var(--accent);font-weight:800">VIBE AI HAIR STUDIO</small><h1>A new hairstyle,<br>a new vibe.</h1><p class="sub">Preview a style with your own portrait.</p><button class="primary" onclick="show('studio')">Try AI Hair Studio →</button></div>
+<h2>Trending inspiration</h2><div class="post">Soft layers<br>✦ Curtain fringe</div><div class="post" style="background:linear-gradient(130deg,#264b51,#262231,#9b7a55);margin-top:12px">Glossy waves<br>Everyday look</div>
+</section>
+<section id="studio" hidden>
+<h1>AI Hair Studio ✨</h1><p class="sub">Choose a portrait and explore a new hairstyle.</p>
+<div class="card"><label class="upload" for="photo"><div class="preview" id="photoBox">＋<br>Tap to choose a photo</div></label><input id="photo" type="file" accept="image/*"><p class="notice">Choose a clear portrait that you have permission to use.</p></div>
+<h2>Choose your hairstyle</h2><div class="grid" id="styles"></div>
+<div class="card"><button class="primary" onclick="generate()">Generate hairstyle preview</button><p class="notice" id="status">This web preview demonstrates the interface. Connect the Vibe AI backend to generate a real transformation.</p></div>
+<div id="result"></div>
+</section>
+<section id="explore" hidden><h1>Explore</h1><p class="sub">Discover styles and inspiration.</p><div class="card">Trending hairstyles</div><div class="card">Short hair ideas</div><div class="card">Long layers</div><div class="card">Curly & wavy looks</div></section>
+<section id="likes" hidden><h1>Your likes</h1><p class="sub">Posts you like will appear here.</p></section>
+<section id="profile" hidden><h1>Your profile</h1><p class="sub">Your Vibe profile will live here.</p></section>
+</main>
+<nav class="tabs"><button class="active" onclick="show('home',this)">⌂<br>Home</button><button onclick="show('explore',this)">⌕<br>Explore</button><button onclick="show('studio',this)">✧<br>Transform</button><button onclick="show('likes',this)">♡<br>Likes</button><button onclick="show('profile',this)">♙<br>Profile</button></nav>
+<script>
+const styles=["Long straight hair","Short hair","Curtain bangs","Wavy hair","Hair color change","Curly hair","Bob cut","Layered haircut","Asymmetrical cut"];let selected=styles[0],photoUrl=null;
+document.getElementById('styles').innerHTML=styles.map((s,i)=>`<button class="style ${i===0?'selected':''}" onclick="pickStyle(this,'${s}')">${s}</button>`).join('');
+function pickStyle(el,s){selected=s;document.querySelectorAll('.style').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function show(id,btn){document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==id);if(btn){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}else{document.querySelectorAll('.tabs button')[2].classList.add('active')}}
+document.getElementById('photo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);document.getElementById('photoBox').innerHTML=`<img src="${photoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:16px">`});
+function generate(){document.getElementById('status').textContent=photoUrl?`Selected “${selected}”. Real AI generation becomes available after the backend and image-editing provider are configured.`:"Please choose a photo first."}
+</script></body></html>
